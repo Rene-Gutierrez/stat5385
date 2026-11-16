@@ -5082,6 +5082,46 @@ maximizes the likelihood.
 
 Unlike the regression coefficient estimator, the maximum likelihood estimator of $\sigma^2$ is not the same as the unbiased estimator developed previously. This distinction is worth examining.
 
+***
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### Maximum Likelihood and Unbiased Estimation of $\sigma^2$ {#nor-mle-bias}
 
 Recall that the unbiased estimator of the error variance is
