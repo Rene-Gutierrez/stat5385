@@ -5084,44 +5084,6 @@ Unlike the regression coefficient estimator, the maximum likelihood estimator of
 
 ***
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ### Maximum Likelihood and Unbiased Estimation of $\sigma^2$ {#nor-mle-bias}
 
 Recall that the unbiased estimator of the error variance is

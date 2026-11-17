@@ -1209,25 +1209,1966 @@ The classical and robust standard errors are calculated from the same OLS coeffi
 
 ***
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Synthesis {#het-synthesis}
 
-In Chapter 7, the variance assumption $\mathbb{V}[\mathbf{e}]=\sigma^2\mathbf{I}$ played several roles: it determined the covariance matrix of OLS, justified the usual residual variance estimator, and supported the Gauss--Markov result. In this chapter, we separated those conclusions by relaxing only the requirement of equal error variances.
+The central purpose of this chapter was to determine which conclusions from the classical linear regression model depend specifically on the assumption of constant error variance.
 
-The first important distinction was between **the mean and covariance of OLS**. Because we retained $\mathbb{E}[\mathbf{e}]=\mathbf{0}$, OLS remained unbiased. However, the covariance formula became
+In Chapter 7, we worked under
+
+$$
+\mathbb{E}[\mathbf{e}]
+=
+\mathbf{0}
+$$
+
+and
+
+$$
+\mathbb{V}[\mathbf{e}]
+=
+\sigma^2\mathbf{I}.
+$$
+
+These two assumptions played different roles. The mean assumption determined the expected behavior of the least-squares estimator, while the variance assumption determined its covariance structure and supported the classical Gauss--Markov result. In this chapter, we retained the mean assumption but replaced the common-variance structure by
+
+$$
+\boxed{
+\mathbb{V}[\mathbf{e}]
+=
+\boldsymbol{\Omega}
+=
+\operatorname{diag}
+(\sigma_1^2,\ldots,\sigma_n^2).
+}
+$$
+
+Thus, we relaxed only one component of the classical variance assumption. The errors were still assumed to be uncorrelated, but they were no longer required to have equal variances.
+
+This apparently limited change has several different consequences. Some properties of least squares remain exactly unchanged, some covariance calculations must be modified, some finite-sample inferential results are no longer available, and a more efficient estimator becomes possible when the variance structure is known.
+
+The chapter therefore illustrates an important principle that will continue to guide our study of regression:
+
+$$
+\boxed{
+\text{different statistical conclusions depend on different assumptions.}
+}
+$$
+
+Relaxing one assumption does not cause every property of a method to fail simultaneously. Instead, we must identify which conclusions actually used that assumption.
+
+### What Does Not Change Under Heteroscedasticity
+
+The definition of the Ordinary Least Squares estimator does not depend on the variance of the errors. It remains
+
+$$
+\hat{\boldsymbol{\beta}}
+=
+(\mathbf{X}'\mathbf{X})^{-1}
+\mathbf{X}'\mathbf{y}.
+$$
+
+Its geometric construction also remains unchanged. OLS continues to project the observed response vector onto the column space of $\mathbf{X}$, and the residual vector continues to satisfy
+
+$$
+\boxed{
+\mathbf{X}'\hat{\mathbf{e}}
+=
+\mathbf{0}.
+}
+$$
+
+This orthogonality is a deterministic property of least squares. It follows from the optimization problem used to construct the estimator and therefore does not require homoscedasticity.
+
+Similarly, because the mean assumption was retained,
+
+$$
+\mathbb{E}[\mathbf{e}]
+=
+\mathbf{0},
+$$
+
+we still have
+
+$$
+\boxed{
+\mathbb{E}[\hat{\boldsymbol{\beta}}]
+=
+\boldsymbol{\beta}.
+}
+$$
+
+Thus, heteroscedasticity by itself does **not** make the OLS coefficient estimator biased.
+
+This is the first major conclusion of the chapter:
+
+$$
+\boxed{
+\text{heteroscedasticity changes the uncertainty of OLS,
+not its expectation.}
+}
+$$
+
+The distinction is important. An estimated coefficient can continue to target the correct regression coefficient even when the usual formula used to quantify its uncertainty is wrong.
+
+The same separation appears asymptotically. For the sequence of fixed-design models
+
+$$
+\mathbf{y}_n
+=
+\mathbf{X}_n\boldsymbol{\beta}
++
+\mathbf{e}_n,
+$$
+
+we have
+
+$$
+\hat{\boldsymbol{\beta}}_n-\boldsymbol{\beta}
+=
+\mathbf{Q}_n^{-1}
+\frac{\mathbf{X}_n'\mathbf{e}_n}{n},
+\qquad
+\mathbf{Q}_n
+=
+\frac{\mathbf{X}_n'\mathbf{X}_n}{n}.
+$$
+
+Consequently, OLS remains consistent whenever the design has a suitable limiting matrix and the combined contribution of the errors satisfies
+
+$$
+\frac{\mathbf{X}_n'\mathbf{e}_n}{n}
+\xrightarrow{p}
+\mathbf{0}.
+$$
+
+Under heteroscedasticity, one sufficient condition developed in this chapter was
+
+$$
+\frac{1}{n^2}
+\mathbf{X}_n'
+\boldsymbol{\Omega}_n
+\mathbf{X}_n
+\longrightarrow
+\mathbf{0}.
+$$
+
+Thus, heteroscedasticity does not by itself destroy consistency either. What matters is whether the accumulated error variation is sufficiently controlled relative to the information supplied by the design.
+
+### What the Constant-Variance Assumption Was Providing
+
+Although the OLS estimator itself remains unchanged, its covariance matrix does not.
+
+Under the classical variance assumption,
+
+$$
+\mathbb{V}[\mathbf{e}]
+=
+\sigma^2\mathbf{I},
+$$
+
+we obtained the simple covariance expression
+
+$$
+\mathbb{V}[\hat{\boldsymbol{\beta}}]
+=
+\sigma^2
+(\mathbf{X}'\mathbf{X})^{-1}.
+$$
+
+Under heteroscedasticity, the correct covariance matrix is instead
 
 $$
 \boxed{
 \mathbb{V}[\hat{\boldsymbol{\beta}}]
-=(\mathbf{X}'\mathbf{X})^{-1}
+=
+(\mathbf{X}'\mathbf{X})^{-1}
 \mathbf{X}'\boldsymbol{\Omega}\mathbf{X}
 (\mathbf{X}'\mathbf{X})^{-1}.
 }
 $$
 
-This expression explains why heteroscedasticity does not automatically invalidate the coefficient estimates but may invalidate the classical standard errors. It also shows why the variance contributed by an observation depends jointly on its error variance and its position in the design.
+This expression reveals why the effect of heteroscedasticity cannot generally be summarized by replacing $\sigma^2$ with some average error variance. Since
 
-The second distinction concerned **estimation and inference**. Heteroscedasticity-robust standard errors retain the OLS estimates and replace the classical covariance formula with an estimated sandwich covariance matrix. Their justification relies on the asymptotic reasoning developed in Chapter 9: a limiting distribution for the estimator and consistent estimation of the associated covariance. Exact Student's $t$ inference is not generally available merely from the mean-zero and diagonal covariance assumptions.
+$$
+\mathbf{X}'\boldsymbol{\Omega}\mathbf{X}
+=
+\sum_{i=1}^n
+\sigma_i^2 X_i'X_i,
+$$
 
-Finally, we considered **efficiency**. When the variance structure is known, weighted least squares transforms the regression into one satisfying the classical variance assumption. The generalized Gauss--Markov proposition shows that correctly weighted least squares is BLUE, while ordinary least squares need not be. This establishes two different responses to heteroscedasticity: changing the estimated uncertainty while retaining OLS, or using the variance structure to construct a different estimator.
+each observation contributes according to both
 
-Throughout the chapter, the mean assumption remained unchanged. This was essential to the unbiasedness arguments for both OLS and WLS. In the following chapter, we will relax that assumption and investigate how failures of mean orthogonality affect the estimation of regression coefficients, and how alternative orthogonality conditions can motivate instrumental-variable estimation.
+$$
+\text{its error variance}
+$$
+
+and
+
+$$
+\text{its position in the design}.
+$$
+
+The variance pattern and the geometry of the explanatory variables therefore interact.
+
+The simple-regression slope calculation made this relationship especially transparent:
+
+$$
+\mathbb{V}[\hat{\beta}_1]
+=
+\frac{
+\sum_{i=1}^n
+(x_i-\bar{x})^2\sigma_i^2
+}{
+S_{xx}^2
+}.
+$$
+
+An observation with large error variance can have a particularly strong effect on the variance of the slope estimator when it is also far from $\bar{x}$. This is precisely the information that disappears when all observations are incorrectly represented by a common variance.
+
+The residual calculations changed for the same reason. Although
+
+$$
+\hat{\mathbf{e}}
+=
+(\mathbf{I}-\mathbf{H})\mathbf{e}
+$$
+
+still holds,
+
+$$
+\mathbb{V}[\hat{\mathbf{e}}]
+=
+(\mathbf{I}-\mathbf{H})
+\boldsymbol{\Omega}
+(\mathbf{I}-\mathbf{H}),
+$$
+
+and, in general,
+
+$$
+\mathbb{C}
+[
+\hat{\boldsymbol{\beta}},
+\hat{\mathbf{e}}
+]
+=
+(\mathbf{X}'\mathbf{X})^{-1}
+\mathbf{X}'
+\boldsymbol{\Omega}
+(\mathbf{I}-\mathbf{H})
+\neq
+\mathbf{0}.
+$$
+
+This creates a useful contrast with Chapter 7. The deterministic orthogonality
+
+$$
+\mathbf{X}'\hat{\mathbf{e}}=\mathbf{0}
+$$
+
+still holds, but the probabilistic zero-covariance relationship between the coefficient estimator and the residual vector need not.
+
+Again, the distinction is between a property produced by least-squares geometry and a property produced by the covariance assumptions.
+
+### Why the Usual Residual Variance Estimator Is No Longer Enough
+
+The change in the variance structure also changes the interpretation of
+
+$$
+\hat{\sigma}^2
+=
+\frac{
+\hat{\mathbf{e}}'\hat{\mathbf{e}}
+}{
+n-p
+}.
+$$
+
+Under homoscedasticity there was a single parameter $\sigma^2$ to estimate, and this quantity was an unbiased estimator of that parameter.
+
+Under heteroscedasticity, there is no longer one common error variance. Instead,
+
+$$
+\mathbb{E}
+[
+\hat{\mathbf{e}}'\hat{\mathbf{e}}
+]
+=
+\operatorname{tr}
+\left[
+(\mathbf{I}-\mathbf{H})
+\boldsymbol{\Omega}
+\right],
+$$
+
+and therefore
+
+$$
+\boxed{
+\mathbb{E}[\hat{\sigma}^2]
+=
+\frac{1}{n-p}
+\sum_{i=1}^n
+(1-h_{ii})\sigma_i^2.
+}
+$$
+
+Thus, the usual residual variance estimator becomes a leverage-weighted average of the individual variances.
+
+More importantly, even an accurate estimate of some average variance would generally not solve the covariance problem. The correct covariance matrix depends on
+
+$$
+\sum_{i=1}^n
+\sigma_i^2X_i'X_i,
+$$
+
+not merely on an average of the $\sigma_i^2$.
+
+Consequently,
+
+$$
+\hat{\sigma}^2
+(\mathbf{X}'\mathbf{X})^{-1}
+$$
+
+does not generally estimate
+
+$$
+(\mathbf{X}'\mathbf{X})^{-1}
+\mathbf{X}'\boldsymbol{\Omega}\mathbf{X}
+(\mathbf{X}'\mathbf{X})^{-1}.
+$$
+
+This is the fundamental reason the usual homoscedastic standard errors can be inappropriate even though the OLS coefficient estimates themselves remain valid.
+
+### Robust Inference: Keep OLS, Change the Estimated Uncertainty
+
+The first response to heteroscedasticity developed in this chapter was to retain the OLS estimator and estimate its covariance matrix differently.
+
+Because
+
+$$
+\mathbf{X}'\boldsymbol{\Omega}\mathbf{X}
+=
+\sum_{i=1}^n
+\sigma_i^2X_i'X_i,
+$$
+
+the HC0 estimator replaces the unknown $\sigma_i^2$ by squared residuals:
+
+$$
+\boxed{
+\widehat{\mathbb{V}}_{\mathrm{HC0}}
+[
+\hat{\boldsymbol{\beta}}
+]
+=
+(\mathbf{X}'\mathbf{X})^{-1}
+\left(
+\sum_{i=1}^n
+\hat e_i^2X_i'X_i
+\right)
+(\mathbf{X}'\mathbf{X})^{-1}.
+}
+$$
+
+This produces the familiar sandwich structure
+
+$$
+\text{bread}
+\quad
+\text{--}
+\quad
+\text{meat}
+\quad
+\text{--}
+\quad
+\text{bread}.
+$$
+
+The important point is that nothing about the fitted OLS coefficients changes:
+
+$$
+\boxed{
+\text{robust inference changes estimated uncertainty,
+not the OLS estimator.}
+}
+$$
+
+The justification for this procedure also illustrates why the asymptotic theory from the preceding chapter was introduced before heteroscedasticity.
+
+Under appropriate conditions,
+
+$$
+\sqrt{n}
+(\hat{\boldsymbol{\beta}}_n-\boldsymbol{\beta})
+\xrightarrow{d}
+N
+\left(
+\mathbf{0},
+\mathbf{Q}^{-1}\mathbf{S}\mathbf{Q}^{-1}
+\right),
+$$
+
+while the residual-based matrix
+
+$$
+\hat{\mathbf{S}}_n
+=
+\frac{1}{n}
+\sum_{i=1}^n
+\hat e_{i,n}^2
+X_{i,n}'X_{i,n}
+$$
+
+can satisfy
+
+$$
+\hat{\mathbf{S}}_n
+\xrightarrow{p}
+\mathbf{S}.
+$$
+
+Consequently,
+
+$$
+n\,
+\widehat{\mathbb{V}}_{\mathrm{HC0}}
+[
+\hat{\boldsymbol{\beta}}_n
+]
+\xrightarrow{p}
+\mathbf{Q}^{-1}
+\mathbf{S}
+\mathbf{Q}^{-1},
+$$
+
+and Slutsky's theorem gives asymptotically standard Normal statistics.
+
+This is an important change from the inferential logic of Chapter 8.
+
+Under Normality and homoscedasticity, exact inference was obtained from finite-sample distributions. Under heteroscedasticity, robust inference is generally justified through large-sample approximation:
+
+$$
+\boxed{
+\text{asymptotic normality}
++
+\text{consistent covariance estimation}
+\Longrightarrow
+\text{robust large-sample inference}.
+}
+$$
+
+The HC1, HC2, and HC3 adjustments modify the basic HC0 construction to address finite-sample effects, including the effect of leverage on residual magnitudes. These adjustments may produce different standard errors in finite samples, but they do not convert arbitrary heteroscedastic regression into an exact finite-sample Student's $t$ problem.
+
+### Weighted Least Squares: Change the Estimator
+
+Robust standard errors answer the question
+
+> How can we perform inference for OLS when the individual variances are unknown and unequal?
+
+Weighted least squares answers a different question:
+
+> If the variance structure is known, can we use that information to estimate $\boldsymbol{\beta}$ more efficiently?
+
+Suppose
+
+$$
+\mathbb{V}[\mathbf{e}]
+=
+\boldsymbol{\Omega},
+$$
+
+where $\boldsymbol{\Omega}$ is known and positive definite. Weighted least squares minimizes
+
+$$
+(\mathbf{y}-\mathbf{X}\mathbf{b})'
+\boldsymbol{\Omega}^{-1}
+(\mathbf{y}-\mathbf{X}\mathbf{b}),
+$$
+
+giving
+
+$$
+\boxed{
+\hat{\boldsymbol{\beta}}_{\mathrm{WLS}}
+=
+(\mathbf{X}'\boldsymbol{\Omega}^{-1}\mathbf{X})^{-1}
+\mathbf{X}'\boldsymbol{\Omega}^{-1}\mathbf{y}.
+}
+$$
+
+When $\boldsymbol{\Omega}$ is diagonal,
+
+$$
+(\mathbf{y}-\mathbf{X}\mathbf{b})'
+\boldsymbol{\Omega}^{-1}
+(\mathbf{y}-\mathbf{X}\mathbf{b})
+=
+\sum_{i=1}^n
+\frac{
+(y_i-X_i\mathbf{b})^2
+}{
+\sigma_i^2
+}.
+$$
+
+Thus, observations with larger error variance receive smaller weight. The procedure uses information about relative precision directly in the estimation criterion.
+
+The transformation
+
+$$
+\mathbf{y}^*
+=
+\boldsymbol{\Omega}^{-1/2}\mathbf{y},
+\qquad
+\mathbf{X}^*
+=
+\boldsymbol{\Omega}^{-1/2}\mathbf{X},
+\qquad
+\mathbf{e}^*
+=
+\boldsymbol{\Omega}^{-1/2}\mathbf{e}
+$$
+
+makes the connection with earlier chapters especially clear. The transformed model satisfies
+
+$$
+\mathbf{y}^*
+=
+\mathbf{X}^*\boldsymbol{\beta}
++
+\mathbf{e}^*
+$$
+
+with
+
+$$
+\mathbb{V}[\mathbf{e}^*]
+=
+\mathbf{I}.
+$$
+
+Therefore,
+
+$$
+\boxed{
+\text{WLS in the original model}
+=
+\text{OLS in the variance-standardized model}.
+}
+$$
+
+This also gives a geometric interpretation. OLS measures residual size using the ordinary Euclidean inner product. WLS instead measures it using
+
+$$
+\langle
+\mathbf{a},\mathbf{b}
+\rangle_{\boldsymbol{\Omega}^{-1}}
+=
+\mathbf{a}'
+\boldsymbol{\Omega}^{-1}
+\mathbf{b}.
+$$
+
+Thus, changing the variance structure changes the geometry appropriate for measuring discrepancies.
+
+The generalized Gauss--Markov result then gives
+
+$$
+\mathbb{V}
+[
+\tilde{\boldsymbol{\beta}}
+]
+-
+\mathbb{V}
+[
+\hat{\boldsymbol{\beta}}_{\mathrm{WLS}}
+]
+\succeq
+\mathbf{0}
+$$
+
+for every linear unbiased estimator $\tilde{\boldsymbol{\beta}}$ under the same model.
+
+Hence, when the covariance structure is known,
+
+$$
+\boxed{
+\hat{\boldsymbol{\beta}}_{\mathrm{WLS}}
+\text{ is BLUE}.
+}
+$$
+
+Ordinary least squares remains linear and unbiased, but it no longer generally possesses the efficiency property that it had under the classical variance assumption.
+
+### Two Different Responses to the Same Variance Problem
+
+The distinction between robust inference and weighted least squares is one of the central conceptual conclusions of the chapter.
+
+| Question | Robust standard errors | Weighted least squares |
+|:---|:---|:---|
+| Coefficient estimator | OLS | WLS |
+| Are coefficients changed? | No | Generally yes |
+| Main objective | Correct uncertainty estimation | Use variance information to improve estimation |
+| Requires individual variance model? | No specified functional form | Yes, or reliable relative variances |
+| Main justification | Asymptotic covariance estimation | Transformation and generalized Gauss--Markov |
+| Efficiency improvement | Not by itself | Yes, with correct weights |
+
+The two approaches should therefore not be viewed as competing versions of the same correction.
+
+Robust standard errors say:
+
+$$
+\boxed{
+\text{keep the estimator, repair the estimated covariance.}
+}
+$$
+
+Weighted least squares says:
+
+$$
+\boxed{
+\text{use the variance structure to construct a different estimator.}
+}
+$$
+
+If only the existence of heteroscedasticity is plausible but its form is unknown, robust covariance estimation allows inference without specifying that form.
+
+If reliable information about the relative variances is available, WLS can use that additional information to obtain a more efficient estimator.
+
+If the relative variances are known only up to a common scale,
+
+$$
+\boldsymbol{\Omega}
+=
+\sigma^2\mathbf{D},
+$$
+
+the common factor does not affect the WLS coefficient estimator. Only the relative precision of the observations determines the weights.
+
+When the weights themselves must be estimated, feasible weighted least squares becomes possible, but the additional estimation step requires assumptions beyond those developed in this chapter.
+
+### Diagnostics Do Not Identify the Entire Model Problem
+
+The chapter also connected the mathematical results to regression diagnostics.
+
+A residual-versus-fitted plot or a residual plot against an explanatory variable may reveal systematic changes in spread. Such patterns can provide evidence that the constant-variance assumption is questionable.
+
+However, this evidence must be interpreted cautiously.
+
+Residuals are not the unobserved errors. Their behavior is affected by the fitted regression and by leverage. More importantly, a residual pattern does not uniquely identify heteroscedasticity. A misspecified mean relationship can also produce systematic structure in the residuals.
+
+This distinction matters because every result in this chapter retained
+
+$$
+\boxed{
+\mathbb{E}[\mathbf{e}]
+=
+\mathbf{0}.
+}
+$$
+
+Neither heteroscedasticity-robust standard errors nor weighted least squares repairs a failure of this assumption.
+
+Robust standard errors allow
+
+$$
+\mathbb{V}[e_i]
+$$
+
+to vary while retaining the same conditional mean structure.
+
+Weighted least squares uses information about that varying variance to alter the estimation criterion.
+
+Neither procedure changes the target mean relationship
+
+$$
+\mathbb{E}[\mathbf{y}]
+=
+\mathbf{X}\boldsymbol{\beta}.
+$$
+
+Consequently, identifying a variance problem and identifying a mean-model problem are fundamentally different tasks.
+
+### The Logical Progression of the Chapter
+
+The development of the chapter can be summarized through the following sequence.
+
+We began with
+
+$$
+\mathbb{E}[\mathbf{e}]
+=
+\mathbf{0},
+\qquad
+\mathbb{V}[\mathbf{e}]
+=
+\boldsymbol{\Omega},
+$$
+
+where $\boldsymbol{\Omega}$ is diagonal but not necessarily proportional to the identity.
+
+Then
+
+$$
+\boxed{
+\mathbb{E}[\hat{\boldsymbol{\beta}}]
+=
+\boldsymbol{\beta}
+}
+$$
+
+showed that the mean behavior of OLS survives, while
+
+$$
+\boxed{
+\mathbb{V}[\hat{\boldsymbol{\beta}}]
+=
+(\mathbf{X}'\mathbf{X})^{-1}
+\mathbf{X}'\boldsymbol{\Omega}\mathbf{X}
+(\mathbf{X}'\mathbf{X})^{-1}
+}
+$$
+
+showed exactly where the classical variance calculation changes.
+
+This led to two branches.
+
+The first branch concerned inference:
+
+$$
+\boxed{
+\begin{array}{c}
+\text{unknown heteroscedastic variances}
+\\[4pt]
+\Downarrow
+\\[4pt]
+\text{sandwich covariance structure}
+\\[4pt]
+\Downarrow
+\\[4pt]
+\text{residual-based covariance estimation}
+\\[4pt]
+\Downarrow
+\\[4pt]
+\text{HC0 and related estimators}
+\\[4pt]
+\Downarrow
+\\[4pt]
+\text{asymptotically valid robust inference}.
+\end{array}
+}
+$$
+
+The second branch concerned efficiency:
+
+$$
+\boxed{
+\begin{array}{c}
+\text{known variance structure}
+\\[4pt]
+\Downarrow
+\\[4pt]
+\text{weight observations by precision}
+\\[4pt]
+\Downarrow
+\\[4pt]
+\text{WLS}
+\\[4pt]
+\Downarrow
+\\[4pt]
+\text{OLS after variance-standardizing transformation}
+\\[4pt]
+\Downarrow
+\\[4pt]
+\text{generalized Gauss--Markov efficiency}.
+\end{array}
+}
+$$
+
+These two branches answer different questions and require different information.
+
+### Connection to the Previous and Following Chapters
+
+This chapter also illustrates why the sequence of the preceding chapters matters.
+
+Chapter 7 separated the mean and variance assumptions and showed which finite-sample properties each one supports.
+
+Chapter 8 strengthened the model to Normality and obtained exact sampling distributions.
+
+Chapter 9 then showed that statistical inference can also arise from limiting distributions rather than exact finite-sample Normality.
+
+The present chapter uses all three perspectives.
+
+The algebra of OLS from the earlier chapters explains why the estimator itself survives the change in variance structure.
+
+The distinction between mean and variance assumptions explains why unbiasedness survives while the covariance formula changes.
+
+The asymptotic machinery from Chapter 9 explains how valid inference can still be obtained when the exact Normal-theory calculations from Chapter 8 no longer apply.
+
+Finally, the geometric interpretation of least squares reappears through WLS: by transforming the observations according to their precision, the heteroscedastic problem becomes an ordinary least-squares problem in a different geometry.
+
+The broader lesson is therefore not simply that heteroscedasticity requires a different standard error formula. It is that weakening one assumption forces us to separate several questions that were answered simultaneously under the classical model:
+
+$$
+\boxed{
+\begin{array}{c}
+\text{What does the estimator target?}
+\\[3pt]
+\text{How variable is the estimator?}
+\\[3pt]
+\text{How should that variability be estimated?}
+\\[3pt]
+\text{What distribution justifies inference?}
+\\[3pt]
+\text{Is the estimator statistically efficient?}
+\end{array}
+}
+$$
+
+Under homoscedasticity, the classical regression framework gave particularly simple answers to all of these questions.
+
+Under heteroscedasticity, the answers separate.
+
+OLS can remain unbiased and consistent while the usual standard errors are inappropriate. Robust covariance estimators can restore large-sample inference without changing the coefficient estimates. If the variance structure is known, WLS can instead use that information to obtain a more efficient estimator.
+
+Throughout all of these developments, however, the mean assumption remained untouched.
+
+That boundary defines the transition to the following chapter. We will next investigate what happens when
+
+$$
+\mathbb{E}[\mathbf{e}]
+=
+\mathbf{0}
+$$
+
+is no longer an appropriate condition for identifying the regression coefficients. At that point, the problem is no longer merely one of estimating uncertainty or improving efficiency. The coefficient estimator itself may fail to target the desired parameter, requiring a different source of identifying information and motivating alternative orthogonality conditions.
+
+***
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Exercises {#het-exercises}
+
+1. Consider the fixed-design regression model
+
+   $$
+   \mathbf{y}
+   =
+   \mathbf{X}\boldsymbol{\beta}
+   +
+   \mathbf{e},
+   $$
+
+   where $\mathbf{X}$ has full column rank,
+
+   $$
+   \mathbb{E}[\mathbf{e}]
+   =
+   \mathbf{0},
+   $$
+
+   and
+
+   $$
+   \mathbb{V}[\mathbf{e}]
+   =
+   \boldsymbol{\Omega}
+   =
+   \operatorname{diag}
+   (\sigma_1^2,\ldots,\sigma_n^2).
+   $$
+
+   Let
+
+   $$
+   \hat{\boldsymbol{\beta}}
+   =
+   (\mathbf{X}'\mathbf{X})^{-1}
+   \mathbf{X}'\mathbf{y}.
+   $$
+
+   (a) Show that $\hat{\boldsymbol{\beta}}$ remains unbiased for $\boldsymbol{\beta}$.
+
+   (b) Derive
+
+   $$
+   \mathbb{V}[\hat{\boldsymbol{\beta}}]
+   =
+   (\mathbf{X}'\mathbf{X})^{-1}
+   \mathbf{X}'\boldsymbol{\Omega}\mathbf{X}
+   (\mathbf{X}'\mathbf{X})^{-1}.
+   $$
+
+   (c) Give a necessary and sufficient matrix condition under which this covariance matrix is equal to
+
+   $$
+   \sigma^2(\mathbf{X}'\mathbf{X})^{-1}
+   $$
+
+   for some scalar $\sigma^2>0$.
+
+   (d) Explain why equal error variances are sufficient for the condition in part (c), but the covariance formula alone does not allow you to conclude that the individual error variances must all be equal.
+
+2. Suppose
+
+   $$
+   \mathbf{X}
+   =
+   \begin{pmatrix}
+   1 & -1\\
+   1 & 0\\
+   1 & 1
+   \end{pmatrix},
+   \qquad
+   \boldsymbol{\Omega}
+   =
+   \begin{pmatrix}
+   1&0&0\\
+   0&4&0\\
+   0&0&9
+   \end{pmatrix}.
+   $$
+
+   (a) Compute $\mathbf{X}'\mathbf{X}$.
+
+   (b) Compute $\mathbf{X}'\boldsymbol{\Omega}\mathbf{X}$.
+
+   (c) Find the exact covariance matrix of the OLS estimator.
+
+   (d) Compare the variance of the slope estimator with what would be obtained by incorrectly replacing all three variances by their arithmetic mean.
+
+   (e) Explain why averaging the individual error variances does not generally reproduce the correct OLS covariance matrix.
+
+3. In simple linear regression with an intercept, suppose the fixed explanatory-variable values are
+
+   $$
+   x_1=-2,\qquad
+   x_2=-1,\qquad
+   x_3=0,\qquad
+   x_4=1,\qquad
+   x_5=2.
+   $$
+
+   Assume the errors are uncorrelated with variances
+
+   $$
+   \sigma_1^2=9,\qquad
+   \sigma_2^2=1,\qquad
+   \sigma_3^2=1,\qquad
+   \sigma_4^2=1,\qquad
+   \sigma_5^2=9.
+   $$
+
+   (a) Compute $S_{xx}$.
+
+   (b) Using
+
+   $$
+   \mathbb{V}[\hat{\beta}_1]
+   =
+   \frac{
+   \sum_{i=1}^n
+   (x_i-\bar{x})^2\sigma_i^2
+   }{
+   S_{xx}^2
+   },
+   $$
+
+   find the variance of the OLS slope estimator.
+
+   (c) Repeat the calculation if the variances $9$ at $x=-2$ and $x=2$ are instead placed at $x=-1$ and $x=1$.
+
+   (d) Both cases contain the same five error variances. Explain why the variance of the slope estimator differs.
+
+4. Consider simple linear regression with an intercept and fixed explanatory-variable values $x_1,\ldots,x_n$.
+
+   Suppose the errors are uncorrelated and
+
+   $$
+   \mathbb{V}[e_i]
+   =
+   a+b(x_i-\bar{x})^2,
+   $$
+
+   where $a>0$ and $b\geq0$.
+
+   (a) Show that
+
+   $$
+   \mathbb{V}[\hat{\beta}_1]
+   =
+   \frac{a}{S_{xx}}
+   +
+   b
+   \frac{
+   \sum_{i=1}^n(x_i-\bar{x})^4
+   }{
+   S_{xx}^2
+   }.
+   $$
+
+   (b) Interpret the two terms.
+
+   (c) Explain why the effect of $b$ depends on more than the sample variance of the explanatory variable.
+
+5. Let
+
+   $$
+   \hat{\mathbf{e}}
+   =
+   (\mathbf{I}-\mathbf{H})\mathbf{e},
+   $$
+
+   where $\mathbf{H}$ is the OLS hat matrix. Suppose
+
+   $$
+   \mathbb{E}[\mathbf{e}]
+   =
+   \mathbf{0},
+   \qquad
+   \mathbb{V}[\mathbf{e}]
+   =
+   \boldsymbol{\Omega}.
+   $$
+
+   (a) Show that
+
+   $$
+   \mathbf{X}'\hat{\mathbf{e}}
+   =
+   \mathbf{0}
+   $$
+
+   still holds.
+
+   (b) Derive
+
+   $$
+   \mathbb{V}[\hat{\mathbf{e}}]
+   =
+   (\mathbf{I}-\mathbf{H})
+   \boldsymbol{\Omega}
+   (\mathbf{I}-\mathbf{H}).
+   $$
+
+   (c) Derive
+
+   $$
+   \mathbb{C}
+   [
+   \hat{\boldsymbol{\beta}},
+   \hat{\mathbf{e}}
+   ]
+   =
+   (\mathbf{X}'\mathbf{X})^{-1}
+   \mathbf{X}'\boldsymbol{\Omega}
+   (\mathbf{I}-\mathbf{H}).
+   $$
+
+   (d) Explain why part (a) does not imply that the covariance in part (c) is zero.
+
+   (e) Identify which result is geometric and which depends on the probability model for the errors.
+
+6. Consider a regression in which
+
+   $$
+   \mathbb{V}[\mathbf{e}]
+   =
+   \boldsymbol{\Omega},
+   $$
+
+   with $\boldsymbol{\Omega}$ diagonal.
+
+   Suppose that
+
+   $$
+   \mathbf{X}'\boldsymbol{\Omega}
+   (\mathbf{I}-\mathbf{H})
+   =
+   \mathbf{0}.
+   $$
+
+   (a) What does this condition imply about
+
+   $$
+   \mathbb{C}
+   [
+   \hat{\boldsymbol{\beta}},
+   \hat{\mathbf{e}}
+   ]?
+   $$
+
+   (b) Does the condition imply homoscedasticity?
+
+   (c) Explain why observing zero covariance between the coefficient estimator and residuals would not, by itself, establish the classical variance assumption.
+
+7. Suppose a regression has four observations and two coefficients. The leverage values are
+
+   $$
+   h_{11}=0.7,\qquad
+   h_{22}=0.6,\qquad
+   h_{33}=0.4,\qquad
+   h_{44}=0.3.
+   $$
+
+   The error variances are
+
+   $$
+   \sigma_1^2=1,\qquad
+   \sigma_2^2=2,\qquad
+   \sigma_3^2=4,\qquad
+   \sigma_4^2=8.
+   $$
+
+   Using
+
+   $$
+   \mathbb{E}[\hat{\sigma}^2]
+   =
+   \frac{1}{n-p}
+   \sum_{i=1}^n
+   (1-h_{ii})\sigma_i^2,
+   $$
+
+   (a) compute $\mathbb{E}[\hat{\sigma}^2]$;
+
+   (b) compare it with the arithmetic mean of the four error variances;
+
+   (c) explain how leverage changes the contribution of each error variance to the expected residual sum of squares.
+
+8. Under heteroscedasticity,
+
+   $$
+   \mathbb{E}[\hat{\sigma}^2]
+   =
+   \frac{1}{n-p}
+   \sum_{i=1}^n
+   (1-h_{ii})\sigma_i^2.
+   $$
+
+   Suppose that all leverage values are equal.
+
+   (a) Determine their common value.
+
+   (b) Show that in this special case
+
+   $$
+   \mathbb{E}[\hat{\sigma}^2]
+   =
+   \frac1n
+   \sum_{i=1}^n\sigma_i^2.
+   $$
+
+   (c) Even in this special situation, explain why
+
+   $$
+   \hat{\sigma}^2
+   (\mathbf{X}'\mathbf{X})^{-1}
+   $$
+
+   is not generally a valid estimator of the covariance matrix of OLS.
+
+9. Consider a sequence of fixed-design regressions
+
+   $$
+   \mathbf{y}_n
+   =
+   \mathbf{X}_n\boldsymbol{\beta}
+   +
+   \mathbf{e}_n,
+   $$
+
+   where
+
+   $$
+   \mathbb{E}[\mathbf{e}_n]
+   =
+   \mathbf{0},
+   \qquad
+   \mathbb{V}[\mathbf{e}_n]
+   =
+   \boldsymbol{\Omega}_n,
+   $$
+
+   and $\boldsymbol{\Omega}_n$ is diagonal.
+
+   Suppose
+
+   $$
+   \mathbf{Q}_n
+   =
+   \frac{\mathbf{X}_n'\mathbf{X}_n}{n}
+   \longrightarrow
+   \mathbf{Q},
+   $$
+
+   where $\mathbf{Q}$ is positive definite.
+
+   Show that if there exists a finite constant $M$ such that
+
+   $$
+   \sigma_{i,n}^2
+   \leq M
+   $$
+
+   for all $i$ and $n$, then
+
+   $$
+   \frac1{n^2}
+   \mathbf{X}_n'
+   \boldsymbol{\Omega}_n
+   \mathbf{X}_n
+   \longrightarrow
+   \mathbf{0}.
+   $$
+
+   Conclude that OLS is consistent under the assumptions of the consistency proposition from the chapter.
+
+10. A researcher states:
+
+    > OLS is inconsistent whenever the regression errors are heteroscedastic.
+
+    Evaluate this statement.
+
+    Your response should distinguish between:
+
+    (a) finite-sample unbiasedness;
+
+    (b) the covariance matrix of OLS;
+
+    (c) consistency;
+
+    (d) the validity of classical standard errors.
+
+    State explicitly which conclusions can survive heteroscedasticity and which require modification.
+
+11. The HC0 covariance estimator is
+
+    $$
+    \widehat{\mathbb{V}}_{\mathrm{HC0}}
+    [
+    \hat{\boldsymbol{\beta}}
+    ]
+    =
+    (\mathbf{X}'\mathbf{X})^{-1}
+    \left(
+    \sum_{i=1}^n
+    \hat e_i^2X_i'X_i
+    \right)
+    (\mathbf{X}'\mathbf{X})^{-1}.
+    $$
+
+    Explain why the following argument is incorrect:
+
+    > Since $\hat e_i^2$ replaces $\sigma_i^2$, HC0 must be unbiased because residuals estimate errors.
+
+    In your answer, distinguish between:
+
+    (a) estimating each individual $\sigma_i^2$;
+
+    (b) estimating the complete covariance matrix of OLS;
+
+    (c) finite-sample unbiasedness;
+
+    (d) asymptotic consistency.
+
+12. Suppose
+
+    $$
+    (\mathbf{X}'\mathbf{X})^{-1}
+    =
+    \begin{pmatrix}
+    0.4&-0.1\\
+    -0.1&0.2
+    \end{pmatrix}
+    $$
+
+    and
+
+    $$
+    \sum_{i=1}^n
+    \hat e_i^2X_i'X_i
+    =
+    \begin{pmatrix}
+    10&6\\
+    6&8
+    \end{pmatrix}.
+    $$
+
+    (a) Compute
+
+    $$
+    \widehat{\mathbb{V}}_{\mathrm{HC0}}
+    [
+    \hat{\boldsymbol{\beta}}
+    ].
+    $$
+
+    (b) Find the robust standard error of each coefficient.
+
+    (c) If the OLS estimate of the second coefficient is $1.30$, construct an approximate $95\%$ confidence interval using the robust standard error and $z_{0.975}=1.96$.
+
+13. For one fitted regression, suppose an observation has
+
+    $$
+    \hat e_i^2=4,
+    \qquad
+    h_{ii}=0.5.
+    $$
+
+    Determine the quantity contributed by this observation to the middle portion of the HC covariance estimator under:
+
+    (a) HC0;
+
+    (b) HC1, ignoring the common $n/(n-p)$ multiplier and considering only the observation-specific residual term;
+
+    (c) HC2;
+
+    (d) HC3.
+
+    Explain why HC2 and HC3 make increasingly large adjustments for high-leverage observations.
+
+14. Consider two observations with the same squared residual,
+
+    $$
+    \hat e_1^2
+    =
+    \hat e_2^2
+    =
+    1,
+    $$
+
+    but leverage values
+
+    $$
+    h_{11}=0.05,
+    \qquad
+    h_{22}=0.80.
+    $$
+
+    (a) Compute their HC2 residual adjustments.
+
+    (b) Compute their HC3 residual adjustments.
+
+    (c) Explain why the same observed residual receives a much larger adjustment at the high-leverage observation.
+
+    (d) Relate this result to the fact that fitted residuals can be unusually small at high-leverage observations.
+
+15. Suppose the asymptotic conditions in the chapter hold and
+
+    $$
+    \sqrt{n}
+    (\hat{\boldsymbol{\beta}}_n-\boldsymbol{\beta})
+    \xrightarrow{d}
+    N
+    \left(
+    \mathbf{0},
+    \mathbf{Q}^{-1}\mathbf{S}\mathbf{Q}^{-1}
+    \right),
+    $$
+
+    while
+
+    $$
+    n\,
+    \widehat{\mathbb{V}}_{\mathrm{HC0}}
+    [
+    \hat{\boldsymbol{\beta}}_n
+    ]
+    \xrightarrow{p}
+    \mathbf{Q}^{-1}\mathbf{S}\mathbf{Q}^{-1}.
+    $$
+
+    Let $\mathbf{c}$ be a fixed vector for which
+
+    $$
+    \mathbf{c}'
+    \mathbf{Q}^{-1}\mathbf{S}\mathbf{Q}^{-1}
+    \mathbf{c}
+    >0.
+    $$
+
+    Explain why
+
+    $$
+    \frac{
+    \mathbf{c}'
+    (\hat{\boldsymbol{\beta}}_n-\boldsymbol{\beta})
+    }{
+    \sqrt{
+    \mathbf{c}'
+    \widehat{\mathbb{V}}_{\mathrm{HC0}}
+    [
+    \hat{\boldsymbol{\beta}}_n
+    ]
+    \mathbf{c}
+    }
+    }
+    \xrightarrow{d}
+    N(0,1).
+    $$
+
+    Your explanation should explicitly identify where the factors of $\sqrt n$ cancel and where Slutsky's theorem is used.
+
+16. A fitted regression gives
+
+    $$
+    \hat\beta_j=0.72.
+    $$
+
+    The classical standard error is $0.20$, while the HC0 robust standard error is $0.32$.
+
+    (a) Construct the two approximate $95\%$ confidence intervals using $1.96$ as the critical value.
+
+    (b) Compare the conclusions about
+
+    $$
+    H_0:\beta_j=0.
+    $$
+
+    (c) Has changing from the classical covariance estimator to HC0 changed the estimate of $\beta_j$?
+
+    (d) Explain precisely what changed.
+
+17. Another fitted regression gives
+
+    $$
+    \hat\beta_j=1.15.
+    $$
+
+    The classical standard error is $0.31$, while the HC0 standard error is $0.22$.
+
+    (a) Compare the two corresponding approximate $95\%$ confidence intervals.
+
+    (b) Explain why this example disproves the claim that heteroscedasticity-robust standard errors must always be larger than classical standard errors.
+
+    (c) What does a smaller robust standard error tell you about the correctness of the homoscedasticity assumption?
+
+18. Suppose
+
+    $$
+    \boldsymbol{\Omega}
+    =
+    \operatorname{diag}(1,4,9).
+    $$
+
+    Find
+
+    $$
+    \boldsymbol{\Omega}^{-1}
+    $$
+
+    and
+
+    $$
+    \boldsymbol{\Omega}^{-1/2}.
+    $$
+
+    If the original observations are
+
+    $$
+    \mathbf{y}
+    =
+    \begin{pmatrix}
+    y_1\\y_2\\y_3
+    \end{pmatrix},
+    \qquad
+    \mathbf{X}
+    =
+    \begin{pmatrix}
+    X_1\\X_2\\X_3
+    \end{pmatrix},
+    $$
+
+    write the transformed response and design explicitly.
+
+    Explain why the third observation receives less influence in the transformed least-squares criterion than the first.
+
+19. Consider the weighted least-squares criterion
+
+    $$
+    S_{\mathrm{WLS}}(\mathbf{b})
+    =
+    (\mathbf{y}-\mathbf{X}\mathbf{b})'
+    \boldsymbol{\Omega}^{-1}
+    (\mathbf{y}-\mathbf{X}\mathbf{b}),
+    $$
+
+    where $\boldsymbol{\Omega}$ is positive definite.
+
+    Let
+
+    $$
+    \mathbf{y}^*
+    =
+    \boldsymbol{\Omega}^{-1/2}\mathbf{y},
+    \qquad
+    \mathbf{X}^*
+    =
+    \boldsymbol{\Omega}^{-1/2}\mathbf{X}.
+    $$
+
+    (a) Show that
+
+    $$
+    S_{\mathrm{WLS}}(\mathbf{b})
+    =
+    \|
+    \mathbf{y}^*
+    -
+    \mathbf{X}^*\mathbf{b}
+    \|^2.
+    $$
+
+    (b) Explain why minimizing the WLS criterion is equivalent to applying OLS to the transformed regression.
+
+    (c) Describe the corresponding geometric projection.
+
+    (d) Explain how the weighted inner product
+
+    $$
+    \langle\mathbf{a},\mathbf{b}\rangle_{\boldsymbol{\Omega}^{-1}}
+    =
+    \mathbf{a}'
+    \boldsymbol{\Omega}^{-1}
+    \mathbf{b}
+    $$
+
+    changes the notion of residual length.
+
+20. Suppose
+
+    $$
+    \mathbf{X}
+    =
+    \begin{pmatrix}
+    1&0\\
+    1&1\\
+    1&2
+    \end{pmatrix},
+    \qquad
+    \mathbf{y}
+    =
+    \begin{pmatrix}
+    1\\
+    3\\
+    8
+    \end{pmatrix},
+    $$
+
+    and the error variances are known to be
+
+    $$
+    1,\quad1,\quad4.
+    $$
+
+    (a) Compute the OLS estimator.
+
+    (b) Compute the WLS estimator using weights equal to the inverse variances.
+
+    (c) Explain why the third observation receives less weight under WLS.
+
+    (d) Compare the two fitted slope estimates.
+
+    (e) Does the difference between the two estimates imply that one of them is biased? Explain.
+
+21. Consider a model satisfying
+
+    $$
+    \mathbb{E}[\mathbf{e}]
+    =
+    \mathbf{0},
+    \qquad
+    \mathbb{V}[\mathbf{e}]
+    =
+    \boldsymbol{\Omega},
+    $$
+
+    where $\boldsymbol{\Omega}$ is known and positive definite.
+
+    Let
+
+    $$
+    \hat{\boldsymbol{\beta}}_{\mathrm{WLS}}
+    =
+    (\mathbf{X}'\boldsymbol{\Omega}^{-1}\mathbf{X})^{-1}
+    \mathbf{X}'\boldsymbol{\Omega}^{-1}\mathbf{y}.
+    $$
+
+    (a) Show that WLS is unbiased.
+
+    (b) Derive
+
+    $$
+    \mathbb{V}
+    [
+    \hat{\boldsymbol{\beta}}_{\mathrm{WLS}}
+    ]
+    =
+    (\mathbf{X}'\boldsymbol{\Omega}^{-1}\mathbf{X})^{-1}.
+    $$
+
+    (c) Show that when
+
+    $$
+    \boldsymbol{\Omega}
+    =
+    \sigma^2\mathbf{I},
+    $$
+
+    the WLS estimator reduces exactly to OLS.
+
+    (d) Explain why this reduction is expected from the weighted criterion itself.
+
+22. Suppose
+
+    $$
+    \boldsymbol{\Omega}
+    =
+    \sigma^2\mathbf{D},
+    $$
+
+    where $\mathbf{D}$ is a known positive-definite diagonal matrix but $\sigma^2$ is unknown.
+
+    (a) Show algebraically that the common factor $\sigma^2$ cancels from the WLS coefficient estimator.
+
+    (b) Explain why only relative error variances are required to determine the WLS coefficients.
+
+    (c) If
+
+    $$
+    \mathbf{D}
+    =
+    \operatorname{diag}(1,2,8),
+    $$
+
+    determine the relative weights assigned to the three observations.
+
+    (d) What happens to the coefficient estimator if every diagonal element of $\mathbf{D}$ is multiplied by $10$?
+
+23. Under the conditions of the generalized Gauss--Markov result, suppose $\tilde{\boldsymbol{\beta}}$ is another linear unbiased estimator and
+
+    $$
+    \mathbb{V}
+    [
+    \tilde{\boldsymbol{\beta}}
+    ]
+    -
+    \mathbb{V}
+    [
+    \hat{\boldsymbol{\beta}}_{\mathrm{WLS}}
+    ]
+    =
+    \begin{pmatrix}
+    2&-1\\
+    -1&1
+    \end{pmatrix}.
+    $$
+
+    (a) Verify that this matrix is positive semidefinite.
+
+    (b) For
+
+    $$
+    \mathbf{a}
+    =
+    \begin{pmatrix}
+    1\\1
+    \end{pmatrix},
+    $$
+
+    compare the variance of
+
+    $$
+    \mathbf{a}'\tilde{\boldsymbol{\beta}}
+    $$
+
+    with the variance of
+
+    $$
+    \mathbf{a}'
+    \hat{\boldsymbol{\beta}}_{\mathrm{WLS}}.
+    $$
+
+    (c) Explain the meaning of the generalized Gauss--Markov result in terms of arbitrary linear combinations of the coefficients.
+
+24. A researcher observes heteroscedasticity in a residual plot and proposes the following procedure:
+
+    > Replace OLS by WLS using weights proportional to the inverse squared residuals from the original OLS fit.
+
+    Using only the material developed in this chapter, explain why the finite-sample and asymptotic properties of this procedure do not automatically follow from the results proved for WLS with known weights.
+
+    Your answer should distinguish among:
+
+    - known variance weights;
+    - known relative variances;
+    - estimated weights;
+    - heteroscedasticity-robust standard errors.
+
+25. Use R to investigate the finite-sample behavior of classical and robust standard errors.
+
+    Use the fixed design
+
+    $$
+    x_i
+    =
+    \frac{i}{n},
+    \qquad
+    i=1,\ldots,n,
+    $$
+
+    and generate data from
+
+    $$
+    y_i
+    =
+    1+2x_i+e_i,
+    $$
+
+    where
+
+    $$
+    e_i
+    =
+    (0.5+x_i)u_i,
+    $$
+
+    and the $u_i$ are independent with mean zero and variance one.
+
+    For several sample sizes:
+
+    (a) repeatedly estimate the slope by OLS;
+
+    (b) estimate its empirical sampling variance;
+
+    (c) compute the average classical estimated variance;
+
+    (d) compute the average HC0 estimated variance;
+
+    (e) compare both variance estimators with the empirical sampling variance;
+
+    (f) describe how the comparison changes as $n$ increases.
+
+26. Use R to compare OLS and correctly weighted least squares under known heteroscedasticity.
+
+    Generate data from
+
+    $$
+    y_i
+    =
+    \beta_0+\beta_1x_i+e_i,
+    $$
+
+    using a fixed design and errors satisfying
+
+    $$
+    \mathbb{E}[e_i]=0,
+    \qquad
+    \mathbb{V}[e_i]
+    =
+    (1+x_i)^2.
+    $$
+
+    Repeat the experiment many times.
+
+    (a) Compare the empirical means of the OLS and WLS estimators.
+
+    (b) Compare their empirical variances.
+
+    (c) Verify that both estimators are approximately unbiased.
+
+    (d) Determine which estimator is more precise.
+
+    (e) Relate your simulation to the generalized Gauss--Markov result.
+
+27. Use R to study how the location of heteroscedasticity in the design affects slope precision.
+
+    Use the fixed explanatory-variable values
+
+    $$
+    x=(-2,-1,0,1,2).
+    $$
+
+    Compare two variance patterns:
+
+    $$
+    \text{Pattern A: }
+    (9,1,1,1,9),
+    $$
+
+    and
+
+    $$
+    \text{Pattern B: }
+    (1,9,1,9,1).
+    $$
+
+    Generate independent mean-zero errors with the indicated variances.
+
+    (a) Derive the theoretical variance of the OLS slope under each pattern.
+
+    (b) Verify the formulas by simulation.
+
+    (c) Compare the empirical slope distributions.
+
+    (d) Explain why the same collection of error variances produces different slope precision depending on where those variances occur in the design.
+
+28. Use R to investigate HC0, HC2, and HC3 in a design containing a high-leverage observation.
+
+    Construct a simple linear regression design in which most explanatory-variable values are concentrated in a narrow range and one observation lies far from the others.
+
+    Generate heteroscedastic errors.
+
+    (a) Compute the leverage values.
+
+    (b) Fit OLS and calculate HC0, HC2, and HC3 standard errors manually from the formulas in the chapter.
+
+    (c) Identify the high-leverage observation.
+
+    (d) Compare the contribution of its squared residual under HC0, HC2, and HC3.
+
+    (e) Explain why the three covariance estimators can differ noticeably in this setting.
+
+29. Use R to compare robust inference with weighted least squares when the true variance pattern is known.
+
+    Generate a fixed-design regression with heteroscedastic errors.
+
+    For each simulated dataset, calculate:
+
+    - the OLS coefficient estimate;
+    - the classical OLS standard error;
+    - the HC0 robust standard error;
+    - the WLS coefficient estimate using the true inverse-variance weights;
+    - the WLS standard error.
+
+    Repeat the experiment many times.
+
+    (a) Compare the empirical bias of OLS and WLS.
+
+    (b) Compare their empirical sampling variances.
+
+    (c) Compare the classical and HC0 estimates of OLS uncertainty.
+
+    (d) Explain why HC0 and WLS address different statistical questions.
+
+    (e) Verify empirically that robust standard errors do not alter the OLS coefficient estimates.
+
+30. Use R to investigate the distinction between variance misspecification and mean misspecification.
+
+    Use the same fixed design for both of the following experiments.
+
+    **Experiment A: Heteroscedasticity with the correct mean**
+
+    Generate
+
+    $$
+    y_i
+    =
+    \beta_0+\beta_1x_i+e_i,
+    $$
+
+    where
+
+    $$
+    \mathbb{E}[e_i]=0
+    $$
+
+    but the error variance changes systematically with $x_i$.
+
+    **Experiment B: Incorrect mean structure**
+
+    Generate
+
+    $$
+    y_i
+    =
+    \beta_0+\beta_1x_i+\gamma x_i^2+u_i,
+    $$
+
+    with $\gamma\neq0$, but fit only the linear model
+
+    $$
+    y_i
+    =
+    \beta_0+\beta_1x_i+\text{error}.
+    $$
+
+    For both experiments:
+
+    (a) fit the same OLS linear regression;
+
+    (b) construct residual-versus-fitted plots;
+
+    (c) compute classical and HC0 standard errors;
+
+    (d) if the variance pattern in Experiment A is known, also fit the correct WLS model;
+
+    (e) compare the behavior of the coefficient estimates under repeated simulation;
+
+    (f) explain why robust standard errors can address the uncertainty problem in Experiment A but do not repair the incorrect mean structure in Experiment B;
+
+    (g) explain why WLS also fails to correct the mean-model problem in Experiment B.

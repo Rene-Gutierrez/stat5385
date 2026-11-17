@@ -538,3 +538,13 @@ het-feasible-wls
 het-diagnostics
 het-simulation
 het-synthesis
+what-does-not-change-under-heteroscedasticity
+what-the-constant-variance-assumption-was-providing
+why-the-usual-residual-variance-estimator-is-no-longer-enough
+robust-inference-keep-ols-change-the-estimated-uncertainty
+weighted-least-squares-change-the-estimator
+two-different-responses-to-the-same-variance-problem
+diagnostics-do-not-identify-the-entire-model-problem
+the-logical-progression-of-the-chapter
+connection-to-the-previous-and-following-chapters
+het-exercises
