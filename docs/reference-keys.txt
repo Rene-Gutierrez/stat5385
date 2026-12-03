@@ -1,8 +1,14 @@
 prp:asy-continuous-sequences
 prp:asy-markov-inequality
 prp:asy-chebyshev-inequality
+def:asy-convergence-mean
+def:asy-convergence-mean-square
 def:asy-convergence-probability-definition
+prp:asy-mean-convergence-probability
 prp:asy-mean-square-convergence
+prp:asy-mean-variance-convergence
+prp:asy-nonnegative-convergence
+prp:asy-mean-square-convergence-2
 def:asy-convergence-distribution-definition
 prp:asy-continuous-mapping
 prp:asy-slutsky
@@ -243,6 +249,7 @@ key-properties-of-the-f-distribution
 pre-pro-dis-fdi-applications
 inequalities
 asy-prerequisites
+asy-moments-convergence
 asy-convergence-probability
 asy-convergence-distribution
 asy-convergence-relationship

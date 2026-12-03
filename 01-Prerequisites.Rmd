@@ -1375,6 +1375,38 @@ $$
 
 ### Convergence of Random Variables {#asy-prerequisites}
 
+#### Moments Convergence {#asy-moments-convergence}
+
+
+```{definition, asy-convergence-mean, name="Convergence in Mean"}
+
+A sequence of random variables $y_n$ converges in mean to a random variable $y$ if
+
+$$
+\boxed{
+\mathbb{E}[|y_n-y|]\longrightarrow0.
+}
+$$
+
+This is also called convergence in $L^1$.
+
+```
+
+```{definition, asy-convergence-mean-square, name="Convergence in Mean Square"}
+
+A sequence of random variables $y_n$ converges in mean square to a random variable $y$ if
+
+$$
+\boxed{
+\mathbb{E}[(y_n-y)^2]\longrightarrow0.
+}
+$$
+
+This is also called convergence in $L^2$.
+
+```
+
+
 #### Convergence in Probability {#asy-convergence-probability}
 
 Consider a sequence of random variables $y_1,y_2,\ldots$ and a constant $a$.
@@ -1467,9 +1499,91 @@ The argument illustrates how convergence in probability can be established using
 
 In particular, if the expectation of a random variable approaches a constant while its variance approaches zero, the random variable converges in probability to that constant.
 
+```{proposition, asy-mean-convergence-probability, name="Convergence in Mean Implies Convergence in Probability"}
+
+Let $y_n$ and $y$ be random variables satisfying
+
+$$
+\mathbb{E}[|y_n-y|]\longrightarrow0.
+$$
+
+Then
+
+$$
+\boxed{
+y_n\xrightarrow{p}y.
+}
+$$
+
+```
+
+```{proposition, asy-mean-square-convergence, name="Convergence in Mean Square Implies Convergence in Probability"}
+
+Let $y_n$ and $y$ be random variables satisfying
+
+$$
+\mathbb{E}[(y_n-y)^2]\longrightarrow0.
+$$
+
+Then
+
+$$
+\boxed{
+y_n\xrightarrow{p}y.
+}
+$$
+
+```
+
+```{proposition, asy-mean-variance-convergence, name="Convergence of the Mean and Variance"}
+
+Let $y_n$ be a sequence of random variables with finite means and variances.
+
+Suppose that, for some constant $a$,
+
+$$
+\mathbb{E}[y_n]\longrightarrow a
+$$
+
+and
+
+$$
+\mathbb{V}[y_n]\longrightarrow0.
+$$
+
+Then
+
+$$
+\boxed{
+y_n\xrightarrow{p}a.
+}
+$$
+
+```
+
+```{proposition, asy-nonnegative-convergence, name="Convergence of Nonnegative Random Variables"}
+
+Let $y_n$ be a sequence of nonnegative random variables with finite expectations.
+
+If
+
+$$
+\mathbb{E}[y_n]\longrightarrow0,
+$$
+
+then
+
+$$
+\boxed{
+y_n\xrightarrow{p}0.
+}
+$$
+
+```
+
 More generally, we have the following useful result.
 
-```{proposition, asy-mean-square-convergence, name="A Sufficient Condition for Convergence in Probability"}
+```{proposition, asy-mean-square-convergence-2, name="A Sufficient Condition for Convergence in Probability"}
 
 Suppose that a sequence of random variables $y_n$ satisfies
 

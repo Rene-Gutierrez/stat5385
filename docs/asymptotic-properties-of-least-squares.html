@@ -806,7 +806,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 \mathbf{0},
 }
 \]</span></p>
-<p>the continuous mapping theorem (Proposition <a href="prerequisites.html#prp:asy-continuous-mapping">2.5</a>) gives</p>
+<p>the continuous mapping theorem (Proposition <a href="prerequisites.html#prp:asy-continuous-mapping">2.9</a>) gives</p>
 <p><span class="math display">\[
 \hat{\boldsymbol{\beta}}_n-\boldsymbol{\beta}
 \xrightarrow{p}
@@ -937,7 +937,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 &amp;\longrightarrow0.
 \end{aligned}
 \]</span></p>
-<p>By Proposition <a href="prerequisites.html#prp:asy-mean-square-convergence">2.4</a> (<em>A Sufficient Condition for Convergence in Probability</em>), applied to the random vector <span class="math inline">\(\mathbf{X}_n&#39;\mathbf{e}_n/n\)</span>,</p>
+<p>By Proposition <a href="prerequisites.html#prp:asy-mean-square-convergence">2.5</a> (<em>A Sufficient Condition for Convergence in Probability</em>), applied to the random vector <span class="math inline">\(\mathbf{X}_n&#39;\mathbf{e}_n/n\)</span>,</p>
 <p><span class="math display">\[
 \frac{\mathbf{X}_n&#39;\mathbf{e}_n}{n}
 \xrightarrow{p}
@@ -950,7 +950,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 \mathbf{Q}^{-1},
 \]</span></p>
 <p>by continuity of matrix inversion (Proposition <a href="prerequisites.html#prp:asy-continuous-sequences">2.1</a>), since <span class="math inline">\(\mathbf{Q}\)</span> is positive definite.</p>
-<p>Combining these results using Proposition <a href="prerequisites.html#prp:asy-continuous-mapping">2.5</a>,</p>
+<p>Combining these results using Proposition <a href="prerequisites.html#prp:asy-continuous-mapping">2.9</a>,</p>
 <p><span class="math display">\[
 \begin{aligned}
 \hat{\boldsymbol{\beta}}_n-\boldsymbol{\beta}
@@ -1097,7 +1097,7 @@ n\sigma^2
 X_{i,n}&#39;e_{i,n}.
 \]</span></p>
 <p>Thus, the second component in the normalized estimation-error expression is a sum of random vectors.</p>
-<p>This suggests using a central limit theorem (see Section <a href="prerequisites.html#asy-central-limit-tools">2.4.9.6</a>).</p>
+<p>This suggests using a central limit theorem (see Section <a href="prerequisites.html#asy-central-limit-tools">2.4.9.7</a>).</p>
 <p>In particular, suppose that</p>
 <p><span class="math display">\[
 \boxed{
@@ -1182,7 +1182,7 @@ N\left(
 \xrightarrow{d}
 N(\mathbf{0},\mathbf{S}).
 \]</span></p>
-<p>By Slutsky’s theorem (Proposition <a href="prerequisites.html#prp:asy-slutsky">2.6</a>),</p>
+<p>By Slutsky’s theorem (Proposition <a href="prerequisites.html#prp:asy-slutsky">2.10</a>),</p>
 <p><span class="math display">\[
 \begin{aligned}
 &amp;
@@ -1550,7 +1550,7 @@ Z_n
 <p><span class="math display">\[
 Z_n\xrightarrow{d}N(0,1).
 \]</span></p>
-<p>By Proposition <a href="asymptotic-properties-of-least-squares.html#prp:asy-variance-consistency">9.3</a> and the continuous mapping theorem (Proposition <a href="prerequisites.html#prp:asy-continuous-mapping">2.5</a>),</p>
+<p>By Proposition <a href="asymptotic-properties-of-least-squares.html#prp:asy-variance-consistency">9.3</a> and the continuous mapping theorem (Proposition <a href="prerequisites.html#prp:asy-continuous-mapping">2.9</a>),</p>
 <p><span class="math display">\[
 \frac{\sigma}{\hat{\sigma}_n}\xrightarrow{p}1.
 \]</span></p>
@@ -1570,8 +1570,8 @@ Z_n\frac{\sigma}{\hat{\sigma}_n}
 \xrightarrow{d}N(0,1),
 \end{aligned}
 \]</span></p>
-<p>where the last step follows from Slutsky’s theorem (Proposition <a href="prerequisites.html#prp:asy-slutsky">2.6</a>).</p>
-<p><strong>The important distinction is that Slutsky’s theorem (Proposition <a href="prerequisites.html#prp:asy-slutsky">2.6</a>) does not require independence between <span class="math inline">\(Z_n\)</span> and <span class="math inline">\(\hat{\sigma}_n\)</span>.</strong> It only requires the first factor to converge in distribution and the second to converge in probability to a constant.</p>
+<p>where the last step follows from Slutsky’s theorem (Proposition <a href="prerequisites.html#prp:asy-slutsky">2.10</a>).</p>
+<p><strong>The important distinction is that Slutsky’s theorem (Proposition <a href="prerequisites.html#prp:asy-slutsky">2.10</a>) does not require independence between <span class="math inline">\(Z_n\)</span> and <span class="math inline">\(\hat{\sigma}_n\)</span>.</strong> It only requires the first factor to converge in distribution and the second to converge in probability to a constant.</p>
 <p>In fact, without normality, the properly scaled fluctuations of <span class="math inline">\(\hat{\boldsymbol{\beta}}_n\)</span> and <span class="math inline">\(\hat{\sigma}_n^2\)</span> need not be asymptotically independent. Fortunately, this stronger result is unnecessary for the statistical inference developed here.</p>
 <hr />
 </div>
@@ -1797,7 +1797,7 @@ N(0,12\sigma^2).
 <h2><span class="header-section-number">9.7</span> A Stochastic Interpretation of the Convergence Conditions<a href="asymptotic-properties-of-least-squares.html#asy-random-design-interpretation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Throughout the chapter, the design matrices have been treated as fixed. This allowed us to establish results using conditions directly on the sequence <span class="math inline">\(\mathbf{X}_n\)</span> and the regression errors, without specifying a probability distribution for the explanatory variables.</p>
 <p>Nevertheless, in many applications the explanatory variables arise from a random mechanism. This can provide an intuitive justification for the convergence conditions used in the chapter.</p>
-<p>For example, suppose that the observed explanatory-variable rows <span class="math inline">\(X_1,X_2,\ldots\)</span> are generated independently from the same distribution, with finite second moments. Let <span class="math inline">\(X\)</span> denote a generic random row having this distribution. Under an appropriate law of large numbers (see Section <a href="prerequisites.html#asy-convergence-probability">2.4.9.1</a>),</p>
+<p>For example, suppose that the observed explanatory-variable rows <span class="math inline">\(X_1,X_2,\ldots\)</span> are generated independently from the same distribution, with finite second moments. Let <span class="math inline">\(X\)</span> denote a generic random row having this distribution. Under an appropriate law of large numbers (see Section <a href="prerequisites.html#asy-convergence-probability">2.4.9.2</a>),</p>
 <p><span class="math display">\[
 \frac{1}{n}\sum_{i=1}^n X_i&#39;X_i
 \xrightarrow{p}
@@ -1887,7 +1887,7 @@ N(\mathbf{0},\mathbf{Q}^{-1}\mathbf{S}\mathbf{Q}^{-1}).
 <div id="statistical-inference" class="section level3 hasAnchor" number="9.8.3">
 <h3><span class="header-section-number">9.8.3</span> Statistical Inference<a href="asymptotic-properties-of-least-squares.html#statistical-inference" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Finally, we established that the usual estimator of the error variance is consistent under appropriate conditions.</p>
-<p>This allowed us to replace the unknown variance with its estimate and derive approximately standard normal test statistics using Slutsky’s theorem (Proposition <a href="prerequisites.html#prp:asy-slutsky">2.6</a>). Unlike the exact Student’s <span class="math inline">\(t\)</span> derivation in Chapter 8, this does not require independence between the coefficient estimator and the estimated variance.</p>
+<p>This allowed us to replace the unknown variance with its estimate and derive approximately standard normal test statistics using Slutsky’s theorem (Proposition <a href="prerequisites.html#prp:asy-slutsky">2.10</a>). Unlike the exact Student’s <span class="math inline">\(t\)</span> derivation in Chapter 8, this does not require independence between the coefficient estimator and the estimated variance.</p>
 <p>The resulting confidence intervals and hypothesis tests have the same general forms as those introduced in Chapter 8, but their validity is asymptotic rather than exact.</p>
 <p>The distinction between the two approaches is important:</p>
 <ul>
